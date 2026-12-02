@@ -65,31 +65,9 @@ const timeEl = document.getElementById('time');
 const muteBtn = document.getElementById('mute');
 const fsBtn = document.getElementById('fs');
 
-/* 動画を差し替えたら ?v= の数字を変える（キャッシュ対策） */
-const SRC = {
-  portrait:  'assets/tate_move_small.mp4?v=20261105',
-  landscape: 'assets/yoko_move_small.mp4?v=20261105'
-};
-
-/* ===== 画面の向きに合わせて動画を切り替え（再生位置と再生状態は引き継ぐ） ===== */
-const mq = window.matchMedia('(orientation: portrait)');
-let current = null;
-function load(){
-  const key = mq.matches ? 'portrait' : 'landscape';
-  if(key === current) return;
-  const t = v.currentTime || 0;
-  const wasPlaying = !v.paused && !v.ended;
-  current = key;
-  v.src = SRC[key];
-  v.addEventListener('loadedmetadata', function once(){
-    v.removeEventListener('loadedmetadata', once);
-    if(t > 0 && t < v.duration) v.currentTime = t;
-    if(wasPlaying) v.play().catch(()=>{});
-  });
-}
-mq.addEventListener('change', load);
+/* 横型ムービーのみを再生。動画を差し替えたら ?v= を更新（キャッシュ対策） */
+v.src = 'assets/yoko_move2_small.mp4?v=20261202';
 v.addEventListener('error', ()=>{ msg.style.display = 'block'; });
-load();
 
 /* ===== パソコン（マウス操作）の場合だけ、独自の操作バーを使う ===== */
 const pcMq = window.matchMedia('(hover: hover) and (pointer: fine)');
